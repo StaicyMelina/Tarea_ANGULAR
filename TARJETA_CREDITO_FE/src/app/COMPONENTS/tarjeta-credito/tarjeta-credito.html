@@ -1,0 +1,106 @@
+<div class="container mt-5">
+    <div class = "row">  
+        <div class = "col-lg-8 offset-lg-2"> 
+            <div class = "card"> 
+                <div class = "card-body"> 
+                    <h3 class = "TITULAR">TARJETA DE CREDITO</h3>
+                </div> 
+            </div> 
+        </div> 
+    </div> 
+
+    <div class = "row mt-4">
+
+        <div class = "col-md-6">
+            <div class = "card"> 
+                <div class = "card-body"> 
+                    <h5 class = "TITULAR">{{ accion | uppercase}} TARJETA</h5> 
+
+                    <form [formGroup]="form" (ngSubmit)="GuardarTarjeta()">
+                        <div class="input-group input-group-lg mb-3">
+                            <span class="input-group-text">
+                                <i class="fa-solid fa-circle-user"
+                                    [class.green-icon]="form.get('TITULAR')?.valid"
+                                    [class.red-icon]="form.get('TITULAR')?.invalid && form.get('TITULAR')?.touched"></i>
+                            </span>
+                            <input formControlName="TITULAR" type="text" class="form-control" placeholder="TITULAR">
+                        </div>
+
+                         <div class="input-group input-group-lg mb-3">
+                            <span class="input-group-text">
+                                <i class="fa-regular fa-credit-card"
+                                    [class.green-icon]="form.get('NUMERO_TARJETA')?.valid"
+                                    [class.red-icon]="form.get('NUMERO_TARJETA')?.invalid && form.get('NUMERO_TARJETA')?.touched"></i>
+                            </span>
+                            <input formControlName="NUMERO_TARJETA" maxlength="16" type="text" class="form-control" placeholder="NÚMERO DE TARJETA">
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-7">
+                                
+                                <div class="input-group input-group-lg mb-3">
+                                    <span class="input-group-text">
+                                        <i class="fa-regular fa-calendar"
+                                        [class.green-icon]="form.get('FECHA_EXPIRACION')?.valid"
+                                        [class.red-icon]="form.get('FECHA_EXPIRACION')?.invalid && form.get('FECHA_EXPIRACION')?.touched"></i>
+                                    </span>
+                                    <input formControlName="FECHA_EXPIRACION" maxlength="5" type="text" class="form-control" placeholder="Mes/Año">
+                                </div>
+
+                            </div>
+
+                            <div class="col-lg-5">
+
+                                <div class="input-group input-group-lg mb-3">
+                                    <span class="input-group-text">
+                                        <i class="fa-solid fa-key"
+                                        [class.green-icon]="form.get('CVV')?.valid"
+                                        [class.red-icon]="form.get('CVV')?.invalid && form.get('CVV')?.touched"></i>
+                                    </span>
+                                    <input formControlName="CVV" maxlength="3" type="password" class="form-control" placeholder="CVV">
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button [disabled]="this.form.invalid" type="submit" class="btn-success btn-lg">
+                                <i class="fa-solid fa-database"></i>&nbsp;ACEPTAR
+                            </button>
+                        </div>
+                    </form>
+
+                </div> 
+            </div> 
+        </div>
+
+        <div class = "col-md-6">
+           <div class = "card"> 
+                <div class = "card-body"> 
+                    <div *ngIf="ListTarjetas.length > 0">
+                    <h5 class = "TITULAR">LISTADO DE TARJETAS</h5>
+                     <table class="table">
+                        <tbody>
+                            <tr *ngFor="let tarjeta of ListTarjetas">
+                                <td>{{tarjeta.titular}}</td>
+                                <td>{{tarjeta.numerO_TARJETA}}</td>
+                                <td>{{tarjeta.fechA_EXPIRACION}}</td>
+                                <td> 
+                                    <i (click)="EditarTarjeta(tarjeta)" class="fa-solid fa-pen-to-square text-info far"></i>
+                                </td>
+                                <td> 
+                                    <i (click)="EliminarTarjeta(tarjeta.id)" class="fa-solid fa-trash text-danger far"></i>
+                                </td>
+                            </tr>
+                        </tbody>
+                     </table>
+                     </div>
+                     <div *ngIf="ListTarjetas.length === 0">
+                        <p>No se encontraron registros.</p>
+                     </div>
+                </div> 
+            </div> 
+        </div>
+
+    </div>
+</div>

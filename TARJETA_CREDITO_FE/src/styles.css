@@ -1,0 +1,16 @@
+/*Etiqueta body para poner un fondo degradiente en el proyecto*/
+body{
+    background: #348F50;
+    background: -webkit-linear-gradient(to right, #56B4D3, #348F50); 
+    background: linear-gradient(to right, #56B4D3, #348F50); 
+; 
+} 
+
+.TITULAR{
+    
+    font-family: "Smythe", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    
+    text-align: center;
+}

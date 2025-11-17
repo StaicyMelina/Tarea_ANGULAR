@@ -1,0 +1,65 @@
+[
+  {
+    "ContainingType": "TARJETA_CREDITO_BE.Controllers.TarjetaController",
+    "Method": "Get",
+    "RelativePath": "api/Tarjeta",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "TARJETA_CREDITO_BE.Controllers.TarjetaController",
+    "Method": "Post",
+    "RelativePath": "api/Tarjeta",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "TARJETA",
+        "Type": "TARJETA_CREDITO_BE.MODELO.TARJETA_CREDITO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "TARJETA_CREDITO_BE.Controllers.TarjetaController",
+    "Method": "Put",
+    "RelativePath": "api/Tarjeta/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "TARJETA",
+        "Type": "TARJETA_CREDITO_BE.MODELO.TARJETA_CREDITO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "TARJETA_CREDITO_BE.Controllers.TarjetaController",
+    "Method": "Delete",
+    "RelativePath": "api/Tarjeta/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

@@ -1,0 +1,6 @@
+@TARJETA_CREDITO_BE_HostAddress = http://localhost:5181
+
+GET {{TARJETA_CREDITO_BE_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

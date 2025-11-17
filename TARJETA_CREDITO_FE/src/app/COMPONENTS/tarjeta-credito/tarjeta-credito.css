@@ -1,0 +1,13 @@
+.far{
+    cursor: pointer;
+}
+
+/* Color verde correspondiente para visualizar si un campo es valido o correcto */
+.green-icon { 
+    color: #198754;
+} 
+
+/* Color rojo asociado para visualizar si un campo es invalido o incorrecto */
+ .red-icon { 
+    color: #dc3545; 
+}
